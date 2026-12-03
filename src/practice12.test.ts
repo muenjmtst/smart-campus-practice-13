@@ -20,9 +20,11 @@ describe('Practice 12 common contract', () => {
     expect(result.code).toBe(code);
   });
   it('explains the limit and correction for a 121-minute request', () => {
-    expect(run({ duration: '121' }).reasons).toEqual([
-      '121 minutes exceeds the 120-minute limit. Enter a whole number from 1 to 120.',
-    ]);
+    expect(run({ duration: '121' })).toEqual({
+      available: false,
+      code: 'INVALID_DURATION',
+      reasons: ['121 minutes exceeds the 120-minute limit. Enter a whole number from 1 to 120.'],
+    });
   });
   it.each(['0', '', '1.5', '121.5', 'Infinity'])('keeps the general guidance for %j', (duration) => {
     expect(run({ duration })).toMatchObject({
