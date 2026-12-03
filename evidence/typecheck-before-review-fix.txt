@@ -1,0 +1,6 @@
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+src/practice12.test.ts(23,37): error TS2339: Property 'reasons' does not exist on type 'Practice12Result'.
+  Property 'reasons' does not exist on type '{ available: true; } & { code: string; }'.

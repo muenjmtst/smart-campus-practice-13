@@ -1,0 +1,20 @@
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 <project>
+
+ ✓ src/data.test.ts  (1 test) 2ms
+ ✓ src/time.test.ts  (10 tests) 2ms
+ ✓ src/availability-differential.test.ts  (21 tests) 2ms
+ ✓ src/immutability.test.ts  (4 tests) 1ms
+ ✓ src/practice12.test.ts  (10 tests) 1ms
+ ✓ src/availability.test.ts  (32 tests) 2ms
+ ✓ src/explanation.test.ts  (43 tests) 30ms
+
+ Test Files  7 passed (7)
+      Tests  121 passed (121)
+   Start at  14:24:44
+   Duration  211ms (transform 114ms, setup 0ms, collect 177ms, tests 40ms, environment 0ms, prepare 591ms)
+

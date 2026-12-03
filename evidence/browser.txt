@@ -1,0 +1,11 @@
+before Unavailable (INVALID_DURATION)
+Duration must be 1–120 minutes.
+after Unavailable (INVALID_DURATION)
+121 minutes exceeds the 120-minute limit. Enter a whole number from 1 to 120.
+0 10:30 false Unavailable (INVALID_DURATION)
+120 10:30 false Available — you can book this slot.
+121 10:30 false Unavailable (INVALID_DURATION)
+60 09:30 false Unavailable (OVERLAP)
+60 10:30 true Unavailable (BLOCKED)
+60 10:00 false Available — you can book this slot.
+60 08:00 false Available — you can book this slot.
