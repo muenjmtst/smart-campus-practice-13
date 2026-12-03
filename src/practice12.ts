@@ -24,7 +24,10 @@ export function evaluateRequest(room: Room, existing: Booking[], request: Reques
     return { available: false, code: 'INVALID_INPUT', reasons: ['Please enter a valid date and start time.'] };
   }
   if (duration.trim() === '' || !Number.isInteger(count) || count <= 0 || count > MAX_DURATION) {
-    return { available: false, code: 'INVALID_DURATION', reasons: ['Duration must be 1–120 minutes.'] };
+    const message = Number.isInteger(count) && count > MAX_DURATION
+      ? `${count} minutes exceeds the ${MAX_DURATION}-minute limit. Enter a whole number from 1 to ${MAX_DURATION}.`
+      : 'Duration must be 1–120 minutes.';
+    return { available: false, code: 'INVALID_DURATION', reasons: [message] };
   }
   const end = start + count;
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;

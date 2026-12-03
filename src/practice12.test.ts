@@ -10,6 +10,7 @@ describe('Practice 12 common contract', () => {
     ['T2 overlap', { startTime: '09:30' }, false, 'OVERLAP'],
     ['T3 blocked', { blocked: true }, false, 'BLOCKED'],
     ['T4 zero', { duration: '0' }, false, 'INVALID_DURATION'],
+    ['120-minute maximum', { duration: '120' }, true, 'AVAILABLE'],
     ['T5 121', { duration: '121' }, false, 'INVALID_DURATION'],
     ['T6 past', { date: '2098-12-30' }, false, 'PAST_START'],
     ['T7 adjacent', { startTime: '10:00' }, true, 'AVAILABLE'],
@@ -18,9 +19,21 @@ describe('Practice 12 common contract', () => {
     expect(result.available).toBe(available);
     expect(result.code).toBe(code);
   });
+  it('explains the limit and correction for a 121-minute request', () => {
+    expect(run({ duration: '121' })).toEqual({
+      available: false,
+      code: 'INVALID_DURATION',
+      reasons: ['121 minutes exceeds the 120-minute limit. Enter a whole number from 1 to 120.'],
+    });
+  });
+  it.each(['0', '', '1.5', '121.5', 'Infinity'])('keeps the general guidance for %j', (duration) => {
+    expect(run({ duration })).toMatchObject({
+      available: false, code: 'INVALID_DURATION', reasons: ['Duration must be 1–120 minutes.'],
+    });
+  });
   it('T8 bookings remain unchanged', () => {
     const before = JSON.stringify(bookings);
-    for (const change of [{}, { startTime: '09:30' }, { blocked: true }, { duration: '0' }]) run(change);
+    for (const change of [{}, { startTime: '09:30' }, { blocked: true }, { duration: '0' }, { duration: '120' }, { duration: '121' }]) run(change);
     expect(JSON.stringify(bookings)).toBe(before);
   });
   it('rejects blank duration and invalid calendar dates', () => {
